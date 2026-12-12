@@ -301,7 +301,7 @@
   <!-- Vídeo de overview -->
   <section id="video-overview" style="padding-top:0">
     <div class="wrap">
-      <video class="reveal" controls playsinline preload="metadata" aria-label="Visão geral do PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+      <video class="reveal" controls muted playsinline preload="metadata" poster="videos/capa-overview.jpg" data-autoplay aria-label="Visão geral do PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
         <source src="videos/overview.mp4" type="video/mp4">
         Seu navegador não suporta vídeo. <a href="videos/overview.mp4">Baixar o vídeo</a>.
       </video>
@@ -361,26 +361,26 @@
     <div class="wrap">
       <div class="reveal" style="max-width:680px">
         <span class="eyebrow">Veja em ação</span>
-        <h2>Um vídeo curto para cada função</h2>
+        <h2>Um vídeo curto para algumas funções</h2>
       </div>
       <div class="themes">
         <div class="reveal">
           <p class="theme-title"><svg class="icon"><use href="#i-calendar"/></svg> Cronograma e Gantt</p>
-          <video controls playsinline preload="metadata" aria-label="Cronograma e Gantt no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+          <video controls muted playsinline preload="metadata" poster="videos/capa-cronograma.jpg" data-autoplay aria-label="Cronograma e Gantt no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
             <source src="videos/cronograma.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/cronograma.mp4">Baixar o vídeo</a>.
           </video>
         </div>
         <div class="reveal d1">
           <p class="theme-title"><svg class="icon"><use href="#i-alert"/></svg> Riscos e mudanças</p>
-          <video controls playsinline preload="metadata" aria-label="Riscos e mudanças no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+          <video controls muted playsinline preload="metadata" poster="videos/capa-riscos.jpg" data-autoplay aria-label="Riscos e mudanças no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
             <source src="videos/riscos.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/riscos.mp4">Baixar o vídeo</a>.
           </video>
         </div>
         <div class="reveal">
           <p class="theme-title"><svg class="icon"><use href="#i-chart"/></svg> Custos e desempenho</p>
-          <video controls playsinline preload="metadata" aria-label="Custos e desempenho no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+          <video controls muted playsinline preload="metadata" poster="videos/capa-custos.jpg" data-autoplay aria-label="Custos e desempenho no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
             <source src="videos/custos.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/custos.mp4">Baixar o vídeo</a>.
           </video>
@@ -520,6 +520,20 @@
   const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Vídeos começam sozinhos (sem som, porque o navegador bloqueia áudio automático) quando aparecem na tela e pausam ao sair
+  const autoVideos = document.querySelectorAll('video[data-autoplay]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.6 });
+    autoVideos.forEach((v) => vio.observe(v));
+  }
 
   // Animação ao entrar na tela
   const items = document.querySelectorAll('.reveal');
