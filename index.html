@@ -220,10 +220,22 @@
   .reveal.d1 { transition-delay: .1s; }
   .reveal.d2 { transition-delay: .2s; }
 
+  /* Funções em destaque */
+  .feature { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; margin-top: 72px; }
+  .feature.flip .feature-media { order: -1; }
+  .feature-num { display: inline-block; font-size: .8rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .feature h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.02em; margin-bottom: 14px; }
+  .feature-text p { color: var(--muted); font-size: 1.05rem; }
+  .feature-list { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+  .feature-list li { display: flex; gap: 10px; align-items: center; color: var(--ink); font-weight: 500; }
+  .feature-list .icon { width: 18px; height: 18px; color: var(--green); flex: 0 0 auto; }
+  .feature-media video { width: 100%; display: block; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; transition: transform .4s; }
+  .feature-media video:hover { transform: translateY(-4px); }
   @media (max-width: 900px) {
     section { padding: 72px 0; }
     .hero { padding: 64px 0 72px; }
-    .hero-grid, .split, .steps, .themes, .diffs { grid-template-columns: 1fr; }
+    .hero-grid, .split, .steps, .themes, .diffs, .feature { grid-template-columns: 1fr; gap: 28px; }
+    .feature.flip .feature-media { order: 0; }
     .price-box { padding: 32px 26px; }
   }
   @media (max-width: 560px) {
@@ -301,7 +313,7 @@
   <!-- Vídeo de overview -->
   <section id="video-overview" style="padding-top:0">
     <div class="wrap">
-      <video class="reveal" controls muted playsinline preload="metadata" poster="videos/capa-overview.jpg" data-autoplay aria-label="Visão geral do PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+      <video id="video-principal" class="reveal" controls playsinline preload="metadata" poster="videos/capa-overview.jpg" aria-label="Visão geral do PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
         <source src="videos/overview.mp4" type="video/mp4">
         Seu navegador não suporta vídeo. <a href="videos/overview.mp4">Baixar o vídeo</a>.
       </video>
@@ -356,38 +368,84 @@
     </div>
   </section>
 
-  <!-- 4. Vídeos por tema -->
-  <section style="background: var(--soft)">
+  <!-- 4. Funções em destaque -->
+  <section class="features-sec" style="background: var(--soft)">
     <div class="wrap">
       <div class="reveal" style="max-width:680px">
         <span class="eyebrow">Veja em ação</span>
         <h2>Um vídeo curto para algumas funções</h2>
       </div>
-      <div class="themes">
-        <div class="reveal">
-          <p class="theme-title"><svg class="icon"><use href="#i-calendar"/></svg> Cronograma e Gantt</p>
-          <video controls muted playsinline preload="metadata" poster="videos/capa-cronograma.jpg" data-autoplay aria-label="Cronograma e Gantt no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+
+      <div class="feature reveal">
+        <div class="feature-text">
+          <span class="feature-num">01 · Planejar e executar</span>
+          <h3>Cronograma e Gantt</h3>
+          <p>Monte o cronograma arrastando as barras, ligue as dependências e acompanhe o caminho crítico. Também marque marcos, filtre atividades e importe um cronograma do MS Project.</p>
+          <ul class="feature-list">
+            <li><svg class="icon"><use href="#i-check"/></svg> Arraste barras e ligue dependências</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Caminho crítico destacado</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Importa e exporta do MS Project</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <video controls playsinline preload="metadata" poster="videos/capa-cronograma.jpg" aria-label="Cronograma e Gantt no PMView360">
             <source src="videos/cronograma.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/cronograma.mp4">Baixar o vídeo</a>.
           </video>
         </div>
-        <div class="reveal d1">
-          <p class="theme-title"><svg class="icon"><use href="#i-alert"/></svg> Riscos e mudanças</p>
-          <video controls muted playsinline preload="metadata" poster="videos/capa-riscos.jpg" data-autoplay aria-label="Riscos e mudanças no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+      </div>
+
+      <div class="feature flip reveal">
+        <div class="feature-text">
+          <span class="feature-num">02 · Controlar</span>
+          <h3>Riscos, issues e mudanças</h3>
+          <p>Registre cada risco, avalie probabilidade e impacto numa matriz e escolha a estratégia de resposta: evitar, mitigar, transferir, aceitar ou escalar. Issues e solicitações de mudança ficam no mesmo lugar.</p>
+          <ul class="feature-list">
+            <li><svg class="icon"><use href="#i-check"/></svg> Matriz de probabilidade × impacto</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Plano de resposta para cada risco</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Issues e controle de mudanças</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <video controls playsinline preload="metadata" poster="videos/capa-riscos.jpg" aria-label="Riscos e mudanças no PMView360">
             <source src="videos/riscos.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/riscos.mp4">Baixar o vídeo</a>.
           </video>
         </div>
-        <div class="reveal">
-          <p class="theme-title"><svg class="icon"><use href="#i-chart"/></svg> Custos e desempenho</p>
-          <video controls muted playsinline preload="metadata" poster="videos/capa-custos.jpg" data-autoplay aria-label="Custos e desempenho no PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-text">
+          <span class="feature-num">03 · Acompanhar custos</span>
+          <h3>Custos e valor agregado</h3>
+          <p>Veja quanto foi planejado, quanto já foi gasto e quanto deve ser gasto até o fim. Os indicadores mostram se o projeto está acima ou abaixo do orçamento e do prazo, com explicação ao passar o mouse.</p>
+          <ul class="feature-list">
+            <li><svg class="icon"><use href="#i-check"/></svg> Orçamento (BAC) e custo real (AC)</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Estimativa no término (EAC)</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Índices de custo (CPI) e prazo (SPI)</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <video controls playsinline preload="metadata" poster="videos/capa-custos.jpg" aria-label="Custos e desempenho no PMView360">
             <source src="videos/custos.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/custos.mp4">Baixar o vídeo</a>.
           </video>
         </div>
-        <div class="reveal">
-          <p class="theme-title"><svg class="icon"><use href="#i-monitor"/></svg> Painel geral</p>
-          <video controls muted playsinline preload="metadata" poster="videos/capa-painel.jpg" data-autoplay aria-label="Painel geral do PMView360" style="width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000">
+      </div>
+
+      <div class="feature flip reveal">
+        <div class="feature-text">
+          <span class="feature-num">04 · Visão executiva</span>
+          <h3>Painel geral</h3>
+          <p>Saúde do projeto, progresso, prazo, atividades, riscos e orçamento numa única tela. Ideal para a reunião com a diretoria.</p>
+          <ul class="feature-list">
+            <li><svg class="icon"><use href="#i-check"/></svg> Saúde geral e curva S</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Saúde por área</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Carga de recursos e próximas entregas</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <video controls playsinline preload="metadata" poster="videos/capa-painel.jpg" aria-label="Painel geral do PMView360">
             <source src="videos/painel.mp4" type="video/mp4">
             Seu navegador não suporta vídeo. <a href="videos/painel.mp4">Baixar o vídeo</a>.
           </video>
@@ -524,18 +582,32 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Vídeos começam sozinhos (sem som, porque o navegador bloqueia áudio automático) quando aparecem na tela e pausam ao sair
-  const autoVideos = document.querySelectorAll('video[data-autoplay]');
+  // Vídeo principal: começa sozinho quando aparece, com som se o navegador permitir.
+  // Navegadores bloqueiam som automático sem interação; nesse caso começa mudo e ativa o som no primeiro toque, clique ou rolagem.
+  const mainVideo = document.getElementById('video-principal');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const vio = new IntersectionObserver((entries) => {
+  if (mainVideo && 'IntersectionObserver' in window && !reduceMotion) {
+    const unmute = () => {
+      mainVideo.muted = false;
+      mainVideo.play().catch(() => {});
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, unmute));
+    };
+    const startMain = async () => {
+      try {
+        mainVideo.muted = false;
+        await mainVideo.play();
+      } catch (err) {
+        mainVideo.muted = true;
+        mainVideo.play().catch(() => {});
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, unmute, { passive: true }));
+      }
+    };
+    const mio = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        const v = e.target;
-        if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); }
-        else { v.pause(); }
+        if (e.isIntersecting) { startMain(); mio.disconnect(); }
       });
-    }, { threshold: 0.6 });
-    autoVideos.forEach((v) => vio.observe(v));
+    }, { threshold: 0.5 });
+    mio.observe(mainVideo);
   }
 
   // Animação ao entrar na tela
