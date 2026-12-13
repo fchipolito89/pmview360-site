@@ -56,25 +56,32 @@
   /* Topo */
   header.top {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(255,255,255,.7); backdrop-filter: saturate(160%) blur(12px);
-    -webkit-backdrop-filter: saturate(160%) blur(12px);
-    border-bottom: 1px solid transparent; transition: border-color .3s, background .3s;
+    background: #fff; border-bottom: 1px solid var(--line);
+    transition: box-shadow .3s;
   }
-  header.top.scrolled { border-bottom-color: var(--line); background: rgba(255,255,255,.92); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; justify-content: center;
-    padding: 14px 26px; border-radius: 999px;
-    background: var(--accent); color: #fff; text-decoration: none; font-weight: 650; font-size: .98rem;
-    box-shadow: 0 8px 20px rgba(66,98,255,.25);
-    transition: transform .2s, background .2s, box-shadow .2s;
+  header.top.scrolled { box-shadow: 0 6px 20px rgba(17,24,39,.06); }
+  .top-inner { display: flex; align-items: center; height: 64px; }
+  .top-brand {
+    display: flex; align-items: center; justify-content: center;
+    width: 128px; height: 64px; flex: 0 0 auto; background: var(--accent); color: #fff; text-decoration: none;
   }
-  .btn:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(66,98,255,.32); }
-  .btn svg { width: 18px; height: 18px; transition: transform .2s; }
-  .btn:hover svg { transform: translateX(3px); }
-  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
-  .btn.ghost:hover { background: var(--soft); box-shadow: none; }
-  .btn.small { padding: 10px 18px; font-size: .9rem; box-shadow: none; }
+  .top-brand .logo { height: 30px; width: auto; filter: brightness(0) invert(1); }
+  .top-brand strong { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+  .top-nav { display: flex; gap: 30px; margin-left: 36px; }
+  .top-nav a {
+    text-decoration: none; color: var(--ink); font-weight: 560; font-size: .95rem;
+    position: relative; padding: 6px 0; transition: color .2s;
+  }
+  .top-nav a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+    background: var(--accent); transition: width .25s;
+  }
+  .top-nav a:hover { color: var(--accent); }
+  .top-nav a:hover::after { width: 100%; }
+  .top-actions { margin-left: auto; display: flex; align-items: center; gap: 22px; padding-right: 24px; }
+  .top-link { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  .top-link:hover { color: var(--accent); }
+  .btn.small { padding: 11px 22px; font-size: .92rem; box-shadow: none; }
 
   /* Hero */
   .hero {
@@ -238,8 +245,13 @@
     .feature.flip .feature-media { order: 0; }
     .price-box { padding: 32px 26px; }
   }
+  @media (max-width: 900px) {
+    .top-nav, .top-link { display: none; }
+    .top-brand { width: 96px; }
+    .top-actions { padding-right: 16px; }
+  }
   @media (max-width: 560px) {
-    header.top .btn { padding: 10px 16px; font-size: .88rem; }
+
     table.cmp th, table.cmp td { padding: 12px 10px; font-size: .88rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -277,11 +289,20 @@
 </svg>
 
 <header class="top" id="topbar">
-  <div class="wrap">
-    <a href="#" aria-label="PMView360 início">
+  <div class="top-inner">
+    <a class="top-brand" href="#" aria-label="PMView360 início">
       <img class="logo" src="assets/logo.svg" alt="PMView360" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:'PMView360'}))">
     </a>
-    <a class="btn small" href="#comprar">Comprar <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <nav class="top-nav" aria-label="Principal">
+      <a href="#funcoes">Funções</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#comparacao">Comparação</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <div class="top-actions">
+      <a class="top-link" href="#video-overview">Ver o sistema</a>
+      <a class="btn small" href="#comprar">Comprar agora</a>
+    </div>
   </div>
 </header>
 
@@ -369,7 +390,7 @@
   </section>
 
   <!-- 4. Funções em destaque -->
-  <section class="features-sec" style="background: var(--soft)">
+  <section id="funcoes" class="features-sec" style="background: var(--soft)">
     <div class="wrap">
       <div class="reveal" style="max-width:680px">
         <span class="eyebrow">Veja em ação</span>
@@ -455,7 +476,7 @@
   </section>
 
   <!-- 5. Diferenciais -->
-  <section>
+  <section id="diferenciais">
     <div class="wrap">
       <div class="reveal" style="max-width:680px">
         <span class="eyebrow">Diferenciais</span>
@@ -482,7 +503,7 @@
   </section>
 
   <!-- 6. Comparação -->
-  <section style="padding-top:0">
+  <section id="comparacao" style="padding-top:0">
     <div class="wrap">
       <div class="reveal" style="max-width:680px">
         <span class="eyebrow">Comparação</span>
@@ -526,7 +547,7 @@
   </section>
 
   <!-- 8. FAQ -->
-  <section style="padding-top:0">
+  <section id="faq" style="padding-top:0">
     <div class="wrap">
       <div class="reveal" style="text-align:center">
         <span class="eyebrow">Dúvidas</span>
