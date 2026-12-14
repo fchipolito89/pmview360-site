@@ -83,6 +83,42 @@
   .top-link:hover { color: var(--accent); }
   .btn.small { padding: 11px 22px; font-size: .92rem; box-shadow: none; }
 
+  /* Botões */
+  .btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 10px; justify-content: center;
+    padding: 17px 32px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent) 0%, #7a93ff 100%); color: #fff;
+    text-decoration: none; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.005em;
+    box-shadow: 0 12px 28px rgba(66,98,255,.38);
+    transition: transform .25s, box-shadow .25s;
+    animation: ctaPulse 2.6s ease-in-out infinite;
+  }
+  .btn::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);
+    transform: translateX(-130%); animation: ctaShine 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 36px rgba(66,98,255,.5); }
+  .btn svg { width: 20px; height: 20px; transition: transform .25s; animation: ctaNudge 1.6s ease-in-out infinite; }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn.ghost {
+    background: #fff; color: var(--ink); border: 1px solid var(--line);
+    box-shadow: none; animation: none;
+  }
+  .btn.ghost::after { display: none; }
+  .btn.ghost:hover { background: var(--soft); box-shadow: none; }
+  .btn.small { padding: 11px 22px; font-size: .92rem; box-shadow: none; animation: none; }
+  .btn.small::after { display: none; }
+  .btn.small:hover { box-shadow: 0 8px 18px rgba(66,98,255,.3); }
+  @keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 12px 28px rgba(66,98,255,.38), 0 0 0 0 rgba(66,98,255,.45); }
+    50% { box-shadow: 0 14px 34px rgba(66,98,255,.5), 0 0 0 14px rgba(66,98,255,0); }
+  }
+  @keyframes ctaShine { 0%, 45% { transform: translateX(-130%); } 100% { transform: translateX(260%); } }
+  @keyframes ctaNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+
   /* Hero */
   .hero {
     position: relative; overflow: hidden; padding: 96px 0 104px;
